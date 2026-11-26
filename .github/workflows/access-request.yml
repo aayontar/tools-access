@@ -17,7 +17,7 @@ jobs:
     if: contains(github.event.issue.labels.*.name, 'access-request') && !contains(github.event.issue.labels.*.name, 'granted') && github.event.issue.state == 'open'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@v8
         env:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
           OWNER: ${{ vars.TOOLS_OWNER || 'aayontar' }}
@@ -44,10 +44,19 @@ jobs:
             if (!token) {
               return say(`Thank you @${user}. Your request for ${wanted.join(" and ")} is registered; access will be given after a short check.`, ["pending"], false);
             }
-            const admin = getOctokit(token);
-            const done = [];
+            const admin = new github.constructor({ auth: token });   // second client with the owner's token
+            const done = [], failed = [];
             for (const k of wanted) {
-              await admin.rest.repos.addCollaborator({ owner: process.env.OWNER, repo: REPOS[k], username: user, permission: "pull" });
-              done.push(`- **${k}**: accept the invitation at https://github.com/${process.env.OWNER}/${REPOS[k]}/invitations, then the repository is at https://github.com/${process.env.OWNER}/${REPOS[k]}`);
+              try {
+                await admin.rest.repos.addCollaborator({ owner: process.env.OWNER, repo: REPOS[k], username: user, permission: "pull" });
+                done.push(`- **${k}**: accept the invitation at https://github.com/${process.env.OWNER}/${REPOS[k]}/invitations, then the repository is at https://github.com/${process.env.OWNER}/${REPOS[k]}`);
+              } catch (e) {
+                core.warning(`${k}: ${e.status} ${e.message}`);
+                failed.push(k);
+              }
+            }
+            if (failed.length) {
+              const part = done.length ? `\n\nAccess is on its way for:\n${done.join("\n")}` : "";
+              return say(`Thank you @${user}. ${failed.join(" and ")} could not be granted automatically; access will be given after a short check.${part}`, ["pending"], false);
             }
             await say(`Thank you @${user}, access is on its way:\n\n${done.join("\n")}\n\nPlease cite the tool(s) as given in each repository's CITATION.cff. Do not share the code or your access; ask for permission for anything beyond research, teaching or personal use.`, ["granted"], true);
