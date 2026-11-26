@@ -1,0 +1,84 @@
+# © 2026 Ahmet Alper Yontar. Registration form for GTeA and Agent Simit.
+name: Access request (GTeA / Agent Simit)
+description: Register to get read access to GTeA and/or Agent Simit (free for research, teaching and personal use, with citation).
+title: "Access request: "
+labels: ["access-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please note: this request is public.** Everything you type below can be seen by anyone on GitHub.
+        Do not enter an e-mail address, phone number or other private data. Access is given to the GitHub
+        account that opens this issue.
+
+        Your registration is used only to give you access, to see who uses the tools and to follow
+        citations. You can ask for it to be deleted at any time by commenting on this issue.
+  - type: input
+    id: name
+    attributes:
+      label: Full name
+      placeholder: e.g. Ayşe Yılmaz
+    validations:
+      required: true
+  - type: input
+    id: institution
+    attributes:
+      label: Institution
+      description: University, research institute, school or company.
+      placeholder: e.g. Tarsus University, Department of Mechanical Engineering
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Position
+      options:
+        - Undergraduate student
+        - MSc student
+        - PhD student
+        - Postdoc / researcher
+        - Faculty
+        - Teacher (school)
+        - Industry / government
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country
+    validations:
+      required: true
+  - type: checkboxes
+    id: tools
+    attributes:
+      label: Which tool(s)?
+      options:
+        - label: GTeA (techno-economic analysis of biofuels and biomass)
+        - label: Agent Simit (hydrogen-combustion literature, open data, mechanism ranking)
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Intended use
+      description: One or two sentences, e.g. thesis topic, course, project.
+    validations:
+      required: true
+  - type: input
+    id: orcid
+    attributes:
+      label: ORCID (optional)
+      placeholder: 0000-0000-0000-0000
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Licence
+      description: Read the licence of each tool (LICENSE file, also on https://aayontar.github.io/tools).
+      options:
+        - label: I will use the tool(s) only for research, teaching or personal purposes.
+          required: true
+        - label: I will cite the tool(s) in any work that uses them or their outputs.
+          required: true
+        - label: I will not copy, redistribute or share the code, files or my access without written permission.
+          required: true
+        - label: Commercial use needs a separate written permission.
+          required: true
