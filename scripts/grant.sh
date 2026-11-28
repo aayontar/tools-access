@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # © 2026 Ahmet Alper Yontar. Manual grant (when no ACCESS_TOKEN secret is set).
-# Usage: scripts/grant.sh <issue-number> [gtea] [agent-simit]
+# Usage: scripts/grant.sh <issue-number> [gtea] [agent-simit] [susam] [kor]
 set -euo pipefail
-R=${ACCESS_REPO:-aayontar/tools-access}; OWNER=${TOOLS_OWNER:?set TOOLS_OWNER to the organization that owns gtea and agent-simit}
+R=${ACCESS_REPO:-aayontar/tools-access}; OWNER=${TOOLS_OWNER:?set TOOLS_OWNER to the organization that owns the tool repositories}
 N=$1; shift
 U=$(gh issue view "$N" --repo "$R" --json author -q .author.login)
 LINKS=""

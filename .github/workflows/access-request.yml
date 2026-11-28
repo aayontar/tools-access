@@ -26,7 +26,7 @@ jobs:
             const issue = context.payload.issue;
             const body = issue.body || "";
             const user = issue.user.login;
-            const REPOS = { "GTeA": "gtea", "Agent Simit": "agent-simit" };
+            const REPOS = { "GTeA": "gtea", "Agent Simit": "agent-simit", "SUSAM": "susam", "KOR": "kor" };
             const wanted = Object.keys(REPOS).filter(k => new RegExp("- \\[[xX]\\] " + k + " \\(").test(body));
             const agreed = (body.match(/- \[[xX]\] /g) || []).length - wanted.length;
             const say = async (text, labels, close) => {
@@ -35,7 +35,7 @@ jobs:
               if (close) await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: "closed", state_reason: "completed" });
             };
             if (!wanted.length) {
-              return say(`@${user} please tick at least one tool (GTeA and/or Agent Simit) by editing the issue.`, ["needs-info"], false);
+              return say(`@${user} please tick at least one tool (GTeA, Agent Simit, SUSAM or KOR) by editing the issue.`, ["needs-info"], false);
             }
             if (agreed < 4) {
               return say(`@${user} all four licence boxes must be ticked. Please edit the issue.`, ["needs-info"], false);

@@ -1,6 +1,6 @@
-# © 2026 Ahmet Alper Yontar. Registration form for GTeA and Agent Simit.
-name: Access request (GTeA / Agent Simit)
-description: Register to get read access to GTeA and/or Agent Simit (free for research, teaching and personal use, with citation).
+# © 2026 Ahmet Alper Yontar. Registration form for GTeA, Agent Simit, SUSAM and KOR.
+name: Access request (GTeA / Agent Simit / SUSAM / KOR)
+description: Register to get read access to GTeA, Agent Simit, SUSAM and/or KOR (free for research, teaching and personal use, with citation).
 title: "Access request: "
 labels: ["access-request"]
 body:
@@ -56,6 +56,8 @@ body:
       options:
         - label: GTeA (techno-economic analysis of biofuels and biomass)
         - label: Agent Simit (hydrogen-combustion literature, open data, mechanism ranking)
+        - label: SUSAM (sustainable aviation fuel cost, carbon intensity, routes and policy)
+        - label: KOR (fuel switching and combustion properties for any fuel and oxidizer)
   - type: textarea
     id: purpose
     attributes:
