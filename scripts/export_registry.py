@@ -21,7 +21,7 @@ def field(body, label):
 rows = []
 for it in json.loads(raw):
     b = it["body"] or ""
-    tools = [t for t in ("GTeA", "Agent Simit") if re.search(r"- \[[xX]\] " + t + r" \(", b)]
+    tools = [t for t in ("GTeA", "Agent Simit", "SUSAM", "KOR", "TUNGA") if re.search(r"- \[[xX]\] " + t + r" \(", b)]
     labels = {x["name"] for x in it["labels"]}
     rows.append({"issue": it["number"], "date": it["createdAt"][:10], "github": it["author"]["login"],
                  "name": field(b, "Full name"), "institution": field(b, "Institution"), "position": field(b, "Position"),
